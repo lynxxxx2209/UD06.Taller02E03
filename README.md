@@ -9,44 +9,43 @@ Proyecto de ejemplo para transformar datos XML validados en páginas web HTML ge
 - `query1_hardware_antes_1985.xqy`: Consulta 1 - hardware antes de 1985.
 - `query2_estado_conservacion_5.xqy`: Consulta 2 - informe de objetos en estado 5.
 - `query3_certificado_por_serial.xqy`: Consulta 3 - certificado por serial.
-- `styles.css`: CSS Vanilla con Grid y Flexbox.
+- `styles.css`: CSS puro con Grid y Flexbox.
 - `index.html`: Ejemplo de salida HTML generada.
 
 ## Objetivo
 
-Convertir la información validada del XML en páginas HTML listas para el usuario final. Si el dato no cumple el contrato XSD, BaseX debe detener el proceso y no generar el archivo.
+Generar páginas HTML a partir del inventario XML y mantener una estructura semántica constante.
 
-## Validación y ejecución en BaseX
+## Ejecución
 
-Todos los scripts usan `validate strict` para forzar la validación del XML antes de continuar.
+Ejecuta cada consulta en BaseX indicando la ruta de salida con `-b output-path=...`.
 
 ### 1) Consulta 1: Hardware antes de 1985
 
 ```bash
-basex -b output-path="C:/Users/TuUsuario/Desktop/proyecto/hardware_antes_1985.html" query1_hardware_antes_1985.xqy
+basex -b output-path="C:/Users/DAW1/Desktop/TallerUD06LM/hardware_antes_1985.html" query1_hardware_antes_1985.xqy
 ```
 
 ### 2) Consulta 2: Estado de conservación 5
 
 ```bash
-basex -b output-path="C:/Users/TuUsuario/Desktop/proyecto/estado_conservacion_5.html" query2_estado_conservacion_5.xqy
+basex -b output-path="C:/Users/DAW1/Desktop/TallerUD06LM/estado_conservacion_5.html" query2_estado_conservacion_5.xqy
 ```
 
 ### 3) Consulta 3: Certificado por Serial Number
 
 ```bash
-basex -b serial="SN-000001#MA" -b output-path="C:/Users/TuUsuario/Desktop/proyecto/certificado_SN-000001-MA.html" query3_certificado_por_serial.xqy
+basex -b serial="SN-000001#MA" -b output-path="C:/Users/DAW1/Desktop/TallerUD06LM/certificado_SN-000001-MA.html" query3_certificado_por_serial.xqy
 ```
 
-> Usa siempre rutas absolutas para `file:write(...)` y no escribas en carpetas protegidas del sistema.
+> Usa rutas absolutas y evita carpetas del sistema.
 
-## Por qué esta solución es correcta
+## Puntos clave
 
-- Declara el namespace de archivo: `declare namespace file = "http://expath.org/ns/file";`
-- Cada script valida el XML con `validate strict` antes de procesar.
-- Usa `file:write()` con serialización HTML5.
-- Omite la declaración XML: `omit-xml-declaration = "yes"`.
-- Define `encoding = "UTF-8"`.
+- Declara `declare namespace file = "http://expath.org/ns/file";`
+- Cada consulta carga el XML y genera HTML desde BaseX.
+- Se usa `serialize($html)` antes de escribir el resultado.
+- El contenido final se guarda en archivos HTML con codificación UTF-8.
 
 ## HTML semántico
 
